@@ -42,7 +42,7 @@
   ·
   <a href="#pricing--subscription-plans">Pricing &amp; Plans</a>
   ·
-  <a href="#affiliate--referral-program">Affiliate Program</a>
+  <a href="#referral-code-discount">Referral Code Discount</a>
   ·
   <a href="WEBHOOK_API.md">Webhook API Documentation</a>
 </p>
@@ -67,7 +67,7 @@ SukiFlow brings multiple cutting-edge AI image and video workflows into one desk
 - **Proxy Hub (IPv6 &amp; External Proxy):** Automatically generate and assign individual public IPv6 addresses from your machine's local `/64` subnet or attach external HTTP/SOCKS5 proxies per account to prevent rate limits and IP bans.
 - **Plans &amp; Instant Subscriptions:** Clearly defined Basic (Free), Pro, and Ultra tiers with automatic VietQR PayOS activation in seconds.
 - **Special Gift for ULTRA Subscribers:** Free **SukiMail license gift code** (worth 100,000 VND/month) for bulk email inbox warming, live-checking, and OTP verification.
-- **Affiliate &amp; Referral Program:** Earn recurring passive income by sharing your unique referral link with real-time analytics and fast payouts.
+- **Referral Code Discount:** Enter an eligible referral code on your first paid order to see the discount applied directly to your checkout total.
 - **Creative Libraries:** Save and reuse Character (`@Name`), Visual, Narrative, and Voice presets across workflows.
 - **Built-in Webhook API &amp; Test Playground:** Independent REST Webhook API server (port 10790) coupled with an interactive `/webhook-test` playground for n8n, Make, Zapier, Python, and backend automations.
 - **Smart Task Management:** Run immediately, run selected rows, retry failures, FIFO queue scheduling, backoff protection, and previous session restoration.
@@ -81,7 +81,7 @@ SukiFlow brings multiple cutting-edge AI image and video workflows into one desk
 - [Proxy Management &amp; IP Rotation (Proxy Hub)](#proxy-management--ip-rotation-proxy-hub)
 - [Pricing &amp; Subscription Plans](#pricing--subscription-plans)
 - [Free SukiMail License Gift for ULTRA](#free-sukimail-license-gift-for-ultra)
-- [Affiliate &amp; Referral Program](#affiliate--referral-program)
+- [Referral Code Discount](#referral-code-discount)
 - [Google Flow](#google-flow)
 - [Grok AI Studio](#grok-ai-studio)
 - [ChatGPT Image](#chatgpt-image)
@@ -200,6 +200,21 @@ SukiFlow offers clear, scalable tiers suitable for hobbyists, power creators, an
 - **6-Month Plan:** Save an extra **10%** off the total invoice.
 - **1-Year Plan:** Save up to **20%** off the total invoice.
 
+### Referral Code Discount for Your First Paid Order
+
+When placing your **first paid** PRO or ULTRA order, you may enter one eligible referral code at checkout. The rates below are the **total discount for the order**: they already include the billing-cycle discount and do not stack with other codes.
+
+| Order / code type | 1 month | 6 months | 12 months |
+| :--- | :---: | :---: | :---: |
+| No code | 0% | 10% | 20% |
+| Eligible referral code | 10% | 15% | 20% |
+| Eligible partner promotion code | 20% | 25% | 30% |
+
+- Available only on each account's first successful paid order.
+- One code may be used per order. The discount does not apply to renewals or later purchases.
+- Before generating the VietQR code, checkout displays the code type, discount percentage, discount amount, and final amount due.
+- Referral codes do not add free subscription time.
+
 ### Instant VietQR PayOS Activation
 - Select your plan and billing term to generate a dynamic VietQR code.
 - Scan with any banking or e-wallet app; the system **activates your plan automatically within 3–5 seconds**.
@@ -225,20 +240,11 @@ Upon completing your ULTRA upgrade, your SukiMail gift code appears immediately 
 
 ---
 
-## Affiliate & Referral Program
+## Referral Code Discount
 
-Earn sustainable recurring passive income with the SukiFlow Affiliate Partner Program:
+For your first PRO or ULTRA purchase, enter a referral code in checkout to check the offer before scanning VietQR. When the code is eligible and the account qualifies, the payable amount updates automatically using the discount table above.
 
-### Partner Benefits:
-- **Unique Referral Link & Code:** Every logged-in user receives a unique referral code and tracking link.
-- **Recurring Commissions:** Earn direct commission percentages whenever referred users purchase or renew PRO or ULTRA subscriptions.
-- **Real-Time Analytics Dashboard:**
-  - Track total registered referrals.
-  - Monitor accumulated earnings and available balance.
-  - Transparent transaction histories.
-- **Fast Payouts:** Withdraw earned commissions directly to your local bank account with minimal thresholds.
-
-Access the affiliate dashboard by clicking the **Gift box icon** 🎁 next to your plan badge in the top-left corner, or via **Settings → Subscription → Referral Program**.
+You may leave this field empty when you do not have a code. Once an account has a successful paid order, referral-code discounts no longer apply to future purchases or renewals.
 
 ---
 

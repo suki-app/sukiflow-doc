@@ -42,7 +42,7 @@
   ·
   <a href="#bảng-giá--gói-cước">Gói cước &amp; Bảng giá</a>
   ·
-  <a href="#chương-trình-giới-thiệu-nhận-hoa-hồng-affiliate">Giới thiệu nhận hoa hồng</a>
+  <a href="#ưu-đãi-mã-giới-thiệu">Ưu đãi mã giới thiệu</a>
   ·
   <a href="WEBHOOK_API.md">Tài liệu Webhook API</a>
 </p>
@@ -67,7 +67,7 @@ SukiFlow tập trung nhiều quy trình tạo ảnh và video AI hàng đầu th
 - **Quản lý Proxy Hub (IPv6 &amp; Proxy ngoài):** Tự động tạo và gán địa chỉ IPv6 riêng biệt từ pool máy local hoặc gán Proxy ngoài HTTP/SOCKS5 cho từng tài khoản, tránh trùng IP, chống checkpoint an toàn.
 - **Gói cước &amp; Nâng cấp Plan:** Bảng so sánh rõ ràng các gói Basic (Miễn phí), Pro và Ultra; hỗ trợ thanh toán tự động qua mã VietQR PayOS kích hoạt tức thì.
 - **Quà tặng đặc biệt cho gói ULTRA:** Tặng mã Gift Code bản quyền **SukiMail Free** (trị giá 100.000đ/tháng) giúp nuôi và quản lý hộp thư email tự động.
-- **Chương trình Affiliate (Giới thiệu nhận hoa hồng):** Nhận link giới thiệu riêng, hưởng hoa hồng hấp dẫn định kỳ khi bạn bè đăng ký và thanh toán.
+- **Ưu đãi mã giới thiệu:** Nhập mã hợp lệ ở đơn thanh toán trả phí đầu tiên để nhận mức giảm giá hiển thị trực tiếp trên đơn.
 - **Linked Accounts:** Quản lý độc lập và tự động luân phiên tài khoản Google Flow, Google Vids, Google Pics, Muse AI, ChatGPT và Grok.
 - **Thư viện sáng tạo:** Lưu trữ Character, Visual, Narrative và Voice preset để tái sử dụng xuyên suốt các dự án.
 - **Máy chủ Webhook API &amp; Test Playground:** Tích hợp máy chủ REST Webhook API độc lập ngay trong ứng dụng (port 10790) kết hợp trang playground `/webhook-test` để tích hợp với n8n, Make, Zapier và các hệ thống backend.
@@ -82,7 +82,7 @@ SukiFlow tập trung nhiều quy trình tạo ảnh và video AI hàng đầu th
 - [Quản lý Proxy &amp; Đổi IP (Proxy Hub)](#quản-lý-proxy--đổi-ip)
 - [Bảng giá &amp; Gói cước (Plans)](#bảng-giá--gói-cước)
 - [Quà tặng SukiMail bản quyền cho gói ULTRA](#quà-tặng-sukimail-bản-quyền-cho-gói-ultra)
-- [Chương trình Giới thiệu nhận hoa hồng (Affiliate)](#chương-trình-giới-thiệu-nhận-hoa-hồng-affiliate)
+- [Ưu đãi mã giới thiệu](#ưu-đãi-mã-giới-thiệu)
 - [Google Flow](#google-flow)
 - [Grok AI Studio](#grok-ai-studio)
 - [ChatGPT Image](#chatgpt-image)
@@ -201,6 +201,21 @@ SukiFlow cung cấp các gói dịch vụ linh hoạt, phù hợp từ người 
 - **Thanh toán 6 tháng:** Giảm thêm **10%** tổng hóa đơn.
 - **Thanh toán 1 năm:** Tiết kiệm tới **20%** tổng hóa đơn.
 
+### Ưu đãi mã giới thiệu cho đơn đầu tiên
+
+Khi thanh toán **đơn trả phí đầu tiên** cho gói PRO hoặc ULTRA, bạn có thể nhập một mã giới thiệu hợp lệ tại màn thanh toán để nhận ưu đãi. Mức giảm dưới đây là **tổng mức giảm của đơn**, đã bao gồm ưu đãi theo kỳ hạn và không cộng dồn thêm nhiều mã.
+
+| Loại đơn / mã | 1 tháng | 6 tháng | 12 tháng |
+| :--- | :---: | :---: | :---: |
+| Không dùng mã | 0% | 10% | 20% |
+| Mã giới thiệu hợp lệ | 10% | 15% | 20% |
+| Mã ưu đãi đối tác hợp lệ | 20% | 25% | 30% |
+
+- Chỉ áp dụng cho đơn thanh toán trả phí thành công đầu tiên của mỗi tài khoản.
+- Mỗi đơn chỉ sử dụng được một mã; ưu đãi không áp dụng cho gia hạn hoặc các lần mua sau.
+- Hệ thống hiển thị loại mã, phần trăm giảm, số tiền giảm và giá cuối cùng trước khi tạo mã VietQR.
+- Mã giới thiệu không cộng thêm thời hạn sử dụng miễn phí.
+
 ### Thanh toán VietQR PayOS tự động
 - Tích hợp cổng thanh toán trực tiếp qua VietQR.
 - Sau khi chọn gói và kỳ hạn, hệ thống tạo mã QR động. Bạn chỉ cần mở app ngân hàng quét mã, hệ thống sẽ **tự động kích hoạt gói cước trong vòng 3–5 giây** mà không cần chờ nhân viên xác nhận.
@@ -226,20 +241,11 @@ Sau khi thanh toán thành công gói ULTRA, mã Gift Code SukiMail sẽ xuất 
 
 ---
 
-## Chương trình Giới thiệu nhận hoa hồng (Affiliate)
+## Ưu đãi mã giới thiệu
 
-SukiFlow cung cấp chương trình Đối tác Giới thiệu (Affiliate / Referral Program) giúp bạn tạo thêm nguồn thu nhập thụ động bền vững:
+Khi mua gói PRO hoặc ULTRA lần đầu, nhập mã giới thiệu trong màn thanh toán để kiểm tra ưu đãi trước khi quét VietQR. Nếu mã hợp lệ và tài khoản đủ điều kiện, giá thanh toán sẽ tự động cập nhật theo bảng ưu đãi ở trên.
 
-### Quyền lợi đối tác:
-- **Mã giới thiệu & Đường link riêng:** Mỗi tài khoản SukiFlow sau khi đăng nhập đều được cấp một mã khách hàng và đường dẫn giới thiệu duy nhất.
-- **Hoa hồng định kỳ:** Khi người được giới thiệu thanh toán các gói dịch vụ (PRO, ULTRA), bạn sẽ nhận được phần trăm hoa hồng trực tiếp.
-- **Bảng điều khiển trực quan:**
-  - Theo dõi tổng số lượt bạn bè đã đăng ký qua link.
-  - Xem tổng hoa hồng tích lũy và số dư khả dụng theo thời gian thực.
-  - Lịch sử giao dịch chi tiết, minh bạch.
-- **Rút tiền nhanh chóng:** Yêu cầu chuyển khoản hoa hồng về tài khoản ngân hàng của bạn dễ dàng ngay trên giao diện.
-
-Để mở bảng điều khiển, bấm vào biểu tượng **Hộp quà** 🎁 cạnh tên gói ở góc trên bên trái ứng dụng hoặc vào mục **Gói tài khoản → Giới thiệu nhận hoa hồng**.
+Bạn có thể để trống nếu không có mã. Sau khi đã có một đơn trả phí thành công, mã giới thiệu sẽ không còn áp dụng giảm giá cho các đơn mua hoặc gia hạn tiếp theo.
 
 ---
 
