@@ -4,7 +4,7 @@ Webhook API cho phép script, ứng dụng nội bộ và dịch vụ tự độ
 
 > API hoạt động khi SukiFlow đang mở, Webhook Server đang bật và có Linked Account còn khả dụng cho dịch vụ được chọn. Khả năng tạo media còn phụ thuộc quyền truy cập, hạn mức và trạng thái của nền tảng bên thứ ba.
 
-Đối chiếu gần nhất với mã nguồn và kiểm thử thực tế Flow/Muse: **07/11/2026**.
+Đối chiếu gần nhất với mã nguồn và kiểm thử routing/validation Flow/Muse/Grok: **01/12/2026**.
 
 ## Mục lục
 
@@ -245,6 +245,28 @@ Các field hợp lệ: `enabled` và `all_models` là boolean; `model` là một
 
 Webhook hiện không hỗ trợ tạo video bằng ChatGPT.
 
+### Grok Image
+
+```json
+{
+  "type": "grok",
+  "mode": "image_to_image",
+  "prompt": "Place the referenced character on a quiet beach at sunrise",
+  "aspect_ratio": "16:9",
+  "reference_images": [
+    {"filename": "character.png", "data": "data:image/png;base64,<BASE64_DATA>"}
+  ],
+  "wait_seconds": 5,
+  "save_mode": "job"
+}
+```
+
+- Gửi qua `POST /api/image/generate` với `type: "grok"`.
+- `mode`: `text_to_image` hoặc `image_to_image`; nếu bỏ qua API tự suy ra từ `reference_images`.
+- `aspect_ratio`: `16:9` hoặc `9:16`.
+- `image_to_image` yêu cầu ít nhất một ảnh, tối đa **4 ảnh**; `text_to_image` không nhận ảnh tham chiếu.
+- `wait_seconds`: `0–120`, mặc định `5`. `save_mode`: `job` hoặc `direct`; `base_folder` tùy chọn.
+
 ## 6. Tạo video
 
 Endpoint chung:
@@ -386,13 +408,67 @@ Image → Video hỗ trợ 2 kiểu:
 }
 ```
 
+Frames mode dùng ảnh đầu (`start_image`) và tùy chọn ảnh cuối (`end_image`):
+
+```json
+{
+  "type": "muse_ai",
+  "creation_mode": "frames",
+  "prompt": "Smooth camera push in from the starting frame to the ending frame",
+  "start_image": {"filename": "start.png", "data": "data:image/png;base64,<BASE64_DATA>"},
+  "end_image": {"filename": "end.png", "data": "data:image/png;base64,<BASE64_DATA>"},
+  "aspect_ratio": "16:9",
+  "video_length": 10,
+  "format": "mp4"
+}
+```
+
+- `creation_mode`: `ingredients` (mặc định) hoặc `frames`. Nếu có `start_image`/`end_image`, API tự bật `frames` (bắt buộc phải có `start_image`, `end_image` tùy chọn).
 - `aspect_ratio`: `16:9` hoặc `9:16`.
 - `video_length`: validator hiện nhận số nguyên `5–10`; nếu bỏ qua, **API vẫn mặc định `5`**, còn giao diện Muse Video mặc định `10`. Nên gửi tường minh `10`.
 - Thời lượng được đưa vào prompt, không phải tham số điều khiển trực tiếp model Muse. Kiểm thử thực tế yêu cầu `5` giây vẫn nhận clip `10` giây; các lượt có ảnh tham chiếu cũng nhận clip `10` giây. Không coi `video_length` là cam kết thời lượng file đầu ra.
 - `format`: `mp4`, `webm`, `mov`.
 - `timeout`: `60–900` giây; mặc định `420`.
-- `reference_images`: tùy chọn, tối đa **5 ảnh** cho mỗi video. Gửi theo cấu trúc ở mục [Ảnh tham chiếu](#7-ảnh-tham-chiếu). Không có ảnh thì tạo từ prompt; có ảnh thì Muse dùng chúng làm ảnh tham chiếu cho video.
+- `reference_images`: tùy chọn, tối đa **5 ảnh** cho mỗi video (kể cả `start_image`/`end_image` khi dùng chế độ `frames`). Gửi theo cấu trúc ở mục [Ảnh tham chiếu](#7-ảnh-tham-chiếu). Không có ảnh thì tạo từ prompt; có ảnh thì Muse dùng chúng làm ảnh tham chiếu cho video.
 - Khi có ảnh tham chiếu, Muse có thể giữ tỷ lệ ảnh đầu vào thay vì tỷ lệ yêu cầu. Kiểm thử ảnh ngang trả video `1152×768`; ảnh nhân vật dọc trả `672×1152`. Worker có kiểm tra tỷ lệ với sai số cho phép; lệch lớn có thể khiến task `failed` dù Muse đã tạo và tải được clip.
+
+### Grok Video
+
+Ingredients mode (tối đa 14 ảnh tham chiếu):
+
+```json
+{
+  "type": "grok",
+  "creation_mode": "ingredients",
+  "prompt": "A cinematic product reveal",
+  "aspect_ratio": "16:9",
+  "video_length": 10,
+  "resolution": "720p",
+  "reference_images": [],
+  "save_mode": "job"
+}
+```
+
+Frames mode dùng đúng hai ảnh Start/End:
+
+```json
+{
+  "type": "grok",
+  "creation_mode": "frames",
+  "prompt": "Smoothly transition between the two frames",
+  "start_image": {"filename": "start.png", "data": "data:image/png;base64,<BASE64_DATA>"},
+  "end_image": {"filename": "end.png", "data": "data:image/png;base64,<BASE64_DATA>"},
+  "aspect_ratio": "16:9",
+  "video_length": 10,
+  "resolution": "720p"
+}
+```
+
+- Gửi qua `POST /api/video/generate` với `type: "grok"`.
+- `creation_mode`: `ingredients` hoặc `frames`; API tự chọn `frames` nếu có `start_image`/`end_image`.
+- Ingredients nhận tối đa **14** ảnh. Frames yêu cầu đúng hai ảnh, bằng `start_image` + `end_image` hoặc mảng `reference_images` gồm hai phần tử.
+- `aspect_ratio`: `16:9` hoặc `9:16`; `video_length`: `6`, `10`, `15`; `resolution`: `480p`, `720p`, `1080p`.
+- `wait_seconds`: `0–120`; `parallel_rows`: `1–4`; `save_mode`: `job` hoặc `direct`; `base_folder` tùy chọn.
 
 ### Muse AI Image
 
@@ -574,5 +650,6 @@ curl -L "$SUKIFLOW_URL/api/files/FILE_ID" \
 | Google Vids | Có | Có | Vids Image chỉ Text → Image; Vids Video suy ra Text/Image/Ingredients → Video từ `reference_images` |
 | ChatGPT | Có | Không | Webhook chỉ hỗ trợ ChatGPT Image; `count=1–4` |
 | Muse AI | Có | Có | Cả Muse Image và Video nhận tối đa 5 ảnh tham chiếu; mỗi request trả một kết quả |
+| Grok | Có | Có | Image tối đa 4 ảnh; Video Ingredients tối đa 14 ảnh, Frames dùng Start + End |
 
 API key, Linked Account và file kết quả thuộc máy chạy SukiFlow. Provider có thể từ chối tác vụ do hết quota, tài khoản, region hoặc thay đổi giao diện/dịch vụ; hãy luôn kiểm tra trạng thái cuối cùng thay vì chỉ dựa vào HTTP `202`.
